@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: teal;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .container {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .box {
+      flex: 1;
+      background: lightgray;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* 📱 Mobile */
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+
+    /* 📟 Tablet */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .box {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* 💻 Desktop */
+    @media (min-width: 901px) {
+      .box {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Responsive Design Demo</header>
+  <div class="container">
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="box">Box 3</div>
+  </div>
+</body>
+</html>

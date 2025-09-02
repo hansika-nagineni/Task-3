@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Carousel</title>
+  <style>
+    .carousel { max-width: 500px; margin: auto; position: relative; }
+    .carousel img { width: 100%; display: none; }
+    .carousel img.active { display: block; }
+    button { position: absolute; top: 50%; transform: translateY(-50%); }
+    .prev { left: 0; }
+    .next { right: 0; }
+  </style>
+</head>
+<body>
+  <div class="carousel">
+    <img src="https://via.placeholder.com/500x300?text=1" class="active">
+    <img src="https://via.placeholder.com/500x300?text=2">
+    <img src="https://via.placeholder.com/500x300?text=3">
+    <button class="prev" onclick="changeSlide(-1)">❮</button>
+    <button class="next" onclick="changeSlide(1)">❯</button>
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll(".carousel img");
+
+    function changeSlide(step) {
+      slides[index].classList.remove("active");
+      index = (index + step + slides.length) % slides.length;
+      slides[index].classList.add("active");
+    }
+
+    // Auto slide every 3 seconds
+    setInterval(() => changeSlide(1), 3000);
+  </script>
+</body>
+</html>

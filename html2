@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    .quiz-container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+    button { margin-top: 10px; padding: 10px 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2 id="question">Question text</h2>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const quiz = [
+      { q: "What is 2 + 2?", options: ["3", "4", "5"], answer: "4" },
+      { q: "Capital of France?", options: ["Berlin", "Madrid", "Paris"], answer: "Paris" },
+      { q: "Which language runs in browser?", options: ["Python", "C++", "JavaScript"], answer: "JavaScript" }
+    ];
+
+    let current = 0, score = 0;
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = quiz[current].q;
+      let optionsHTML = quiz[current].options.map(opt =>
+        `<button onclick="checkAnswer('${opt}')">${opt}</button>`
+      ).join("<br>");
+      document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quiz[current].answer) score++;
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quiz.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz-container").innerHTML = `<h2>You scored ${score}/${quiz.length}</h2>`;
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
